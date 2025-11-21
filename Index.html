@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Riddle Journey</title>
+	<script src="//cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
+	<style>
+		body { margin: 0; background: #222; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+		.wrap { max-width: 1200px; margin: 12px auto; padding: 0 12px; }
+		header { text-align: center; margin-bottom: 8px; }
+		#game-container { width: 800px; height: 600px; margin: 0 auto; position: relative; background: #000; }
+		#game-container canvas { width: 100% !important; height: 100% !important; display: block; }
+		.controls { width: 800px; margin: 10px auto; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+		@media (max-width: 820px) { #game-container, .controls { width: calc(100% - 24px); } }
+		.muted { color: #bbb; }
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<header>
+			<h1 style="margin:6px 0">Riddle Journey</h1>
+			<p class="muted">Kontrol: ← → = gerak, ↑ / Space = lompat. Klik START di layar game untuk memulai.</p>
+		</header>
+
+		<div id="game-container" aria-label="Area permainan"></div>
+
+		<div class="controls">
+			<div>Score: <strong id="dom-score">0</strong></div>
+			<div class="muted">Refresh halaman untuk restart jika perlu</div>
+		</div>
+
+		<noscript>Game membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</noscript>
+	</div>
+
+	<script>
+		// small bridge: game.js can call window.updateDomScore(score)
+		window.updateDomScore = function(s) {
+			const el = document.getElementById('dom-score');
+			if (el) el.textContent = s;
+		};
+	</script>
+
+	<script src="game.js"></script>
+</body>
+</html>
